@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>4-Product AIDS Visualization</title>
+  <meta charset="UTF-8">
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 { 
+      color: #333;
+      margin-top: 0;
+      font-size: 32px;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    .scenario { 
+      background: #f8f9fa;
+      padding: 25px;
+      margin: 20px 0;
+      border-radius: 12px;
+      border-left: 5px solid #667eea;
+      transition: all 0.3s ease;
+    }
+    .scenario:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    }
+    .scenario-title {
+      margin: 0 0 10px 0;
+    }
+    .scenario-title a { 
+      color: #667eea;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .scenario-title a:hover { 
+      text-decoration: underline;
+    }
+    .description { 
+      color: #666;
+      line-height: 1.6;
+      margin: 10px 0 0 0;
+    }
+    .stats {
+      background: #e8eaf6;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 8px;
+      font-family: monospace;
+    }
+    .instructions {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+    .instructions h3 {
+      margin-top: 0;
+      color: #856404;
+    }
+    .controls {
+      background: #d1ecf1;
+      border: 1px solid #17a2b8;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .controls h4 {
+      margin-top: 0;
+      color: #0c5460;
+    }
+    ul { line-height: 1.8; }
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #eee;
+      color: #999;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔬 4-Product AIDS Demand System Visualization</h1>
+    <div class="subtitle">
+      <strong>Bachelor Thesis Analysis</strong> | David Viktora | 
+      Prague University of Economics and Business
+    </div>
+    
+    <p>Interactive 3D tetrahedron visualizations showing budget allocation patterns 
+       across four products under different parameter configurations of the 
+       Almost Ideal Demand System (AIDS).</p>
+    
+    <div class="scenario">
+      <h3 class="scenario-title">
+        <a href="scenario1_balanced.html">📊 Scenario 1: Balanced Preferences</a>
+      </h3>
+      <div class="description">
+        Equal baseline preferences (α = 0.25 for all products). Moderate price 
+        relationships (|γ| ≤ 0.06) and small income effects (|β| ≤ 0.02). 
+        Points cluster near the center of the tetrahedron, indicating stable 
+        allocations across varying price conditions.
+      </div>
+      <div class="stats">✓ 100% valid interior solutions</div>
+    </div>
+    
+    <div class="scenario">
+      <h3 class="scenario-title">
+        <a href="scenario2_dominance.html">📊 Scenario 2: Product x1 Dominates</a>
+      </h3>
+      <div class="description">
+        Asymmetric preferences with x1 capturing 60% of baseline budget (α₁ = 0.60). 
+        Strong substitution between x1 and other products. Points shift dramatically 
+        toward the x1 vertex, with other products serving as secondary choices.
+      </div>
+      <div class="stats">Corner solutions may appear for weak products</div>
+    </div>
+    
+    <div class="scenario">
+      <h3 class="scenario-title">
+        <a href="scenario3_substitutes.html">📊 Scenario 3: Two Substitute Pairs</a>
+      </h3>
+      <div class="description">
+        Two independent substitute relationships: x1↔x2 (γ₁₂ = 0.25) and 
+        x3↔x4 (γ₃₄ = 0.22). No cross-effects between pairs. Points spread along 
+        the edges connecting substitutes, showing how consumers shift between 
+        products as relative prices change.
+      </div>
+      <div class="stats">Demonstrates pure substitution effects</div>
+    </div>
+    
+    <div class="scenario">
+      <h3 class="scenario-title">
+        <a href="scenario4_extreme.html">📊 Scenario 4: Extreme Relationships</a>
+      </h3>
+      <div class="description">
+        Very strong complementarity and substitution (|γ| up to 0.30) combined 
+        with large income effects (β₁ = 0.20, β₂ = -0.25). This extreme configuration 
+        causes demand for some products to go negative under certain price conditions, 
+        requiring corner solution handling.
+      </div>
+      <div class="stats">⚠️ Significant corner solutions (RED points)</div>
+    </div>
+    
+    <div class="instructions">
+      <h3>📖 How to Use</h3>
+      <p>Click any scenario above to open the interactive 3D visualization. 
+         The plot will open in a new browser tab where you can explore it freely.</p>
+    </div>
+    
+    <div class="controls">
+      <h4>🖱️ Mouse Controls</h4>
+      <ul>
+        <li><strong>Left click + drag:</strong> Rotate the view in any direction</li>
+        <li><strong>Mouse wheel:</strong> Zoom in and out</li>
+        <li><strong>Right click + drag:</strong> Pan (move) the view</li>
+      </ul>
+      
+      <h4>📊 Legend</h4>
+      <ul>
+        <li><strong>Green spheres:</strong> Valid interior solutions (all demands positive)</li>
+        <li><strong>Red spheres:</strong> Invalid solutions requiring corner handling (negative demands)</li>
+        <li><strong>Blue spheres:</strong> Tetrahedron vertices (100% on one product)</li>
+        <li><strong>Each vertex:</strong> Represents complete allocation to one product</li>
+        <li><strong>Center point:</strong> Equal allocation (25% to each product)</li>
+      </ul>
+    </div>
+    
+    <div class="footer">
+      <p><strong>Technical Details:</strong><br>
+      Generated using R with rgl package. AIDS model with 4 products requires 
+      11 free parameters (3α, 3β, 6γ cross-effects). Budget shares visualized 
+      on 3D simplex (regular tetrahedron) where coordinates represent w₁, w₂, w₃, w₄ 
+      summing to 1.</p>
+      
+      <p>Each scenario tests 50 random price/budget combinations with 
+      P₁,P₂,P₃,P₄ ∈ [6,15] and M ∈ [100,200].</p>
+    </div>
+  </div>
+</body>
+</html>
